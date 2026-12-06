@@ -1,0 +1,24 @@
+{
+    "cmake.sourceDirectory": "${workspaceFolder}/R2/access",
+    "files.exclude": {
+        "**/node_modules": true, "**/managed_components": true, "**/build": true,
+        "**/.gradle": true, "**/dist": true, "**/.kotlin": true,
+        "R2/access/main/engine.js": true, "R2/android/app/src/main/assets/public": true
+    },
+    "terminal.integrated.profiles.windows": {
+        "ESP-IDF 5.5.1": {
+            "path": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-NoExit",
+                "-Command",
+                ". 'C:\\Espressif\\tools\\Microsoft.v5.5.1.PowerShell_profile.ps1'; if (Test-Path 'R2\\access') { Set-Location 'R2\\access' }"
+            ],
+            "env": {
+                "ESPPORT": "COM3"
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoKey Lite R2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172923;font:16px system-ui,sans-serif}main{max-width:39rem;margin:auto;padding:36px 20px 60px}h1{font-size:2.1rem;letter-spacing:-.04em;margin:0 0 1rem}h2,summary{font-size:1.13rem;font-weight:650}section,details{border-top:1px solid #b8c4ba;padding:16px 0}p{line-height:1.45}button,input,textarea{font:inherit;border-radius:7px;padding:10px;border:1px solid #9caca0}button{background:white;color:#173f32;margin:4px 2px;min-height:44px}button.primary{background:#14543d;color:white}input,textarea{width:100%;margin:6px 0;background:#fff}label{display:block;margin-top:8px}output{display:block;overflow-wrap:anywhere}#feedback{padding:12px;background:#e0ebe2;border-radius:7px}img,video{max-width:100%}#qr{width:280px;display:block;margin:10px auto}#qr[hidden],video[hidden]{display:none}small{overflow-wrap:anywhere}summary{cursor:pointer}
+</style>
+<main><h1>AutoKey Lite</h1><p id="cap">Đang đọc khóa trên điện thoại…</p>
+<output id="feedback" role="status">Chưa kết nối với Access.</output>
+<section><h2>Điều khiển mô hình</h2><button id="connect">Kết nối BLE</button><button id="disconnect">Ngắt BLE</button><br>
+<button id="unlock" class="primary">Mở khóa</button><button id="lock">Khóa lại</button><button id="start">Thử quyền START</button>
+<p id="tap"></p><button id="refresh">Đọc kết quả trên máy</button><button id="lookup">Tra lần chạm qua BLE</button></section>
+<details><summary>Đăng ký Owner</summary><label>Mã Owner 8 số từ tài khoản hãng cục bộ<input id="code" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>
+<button id="pair">Ghép Owner</button><button id="pairTap">Ghép NFC · chạm lần một</button><button id="confirmTap">Xác nhận NFC · chạm lần hai</button><button id="recover">Kiểm tra đăng ký sau mất kết nối</button><button id="clock">Đặt giờ cho Access</button></details>
+<details><summary>Chia chìa Friend</summary><p>Hai máy gặp trực tiếp. Đối chiếu vân tay khóa trên cả hai màn hình trước khi cấp quyền.</p>
+<small id="finger"></small><br><button id="myqr">QR khóa công khai máy này</button>
+<label>Dữ liệu QR của máy bên cạnh<textarea id="incoming" rows="3"></textarea></label><button id="scan">Quét QR</button><button id="stopscan">Dừng camera</button><video id="camera" hidden playsinline></video>
+<label>Quyền mở cửa có hiệu lực trong bao nhiêu phút?<input id="minutes" value="30" type="number" min="1" max="1440"></label>
+<button id="inspect">Xem vân tay Friend</button><button id="issue">Cấp quyền UNLOCK</button><button id="accept">Nhận quyền trên máy Friend</button>
+<img id="qr" alt="Mã QR chuyển trực tiếp giữa hai điện thoại" hidden>
+<label>Chìa đã cấp<select id="issued"></select></label><button id="grantqr">Hiện lại QR đã cấp</button><button id="revoke">Thu hồi trên Access</button></details>
+<details><summary>Tài khoản hãng trên máy tính</summary>
+<label>Tên xe<input id="vehicle" value="LED01"></label>
+<label>Mã đăng nhập tài khoản thử<input id="token" type="password" autocomplete="off"></label>
+<button id="getPin">Nhận mã Owner</button><button id="track">Báo khóa Owner đã kích hoạt</button>
+<label>Tên tài khoản Friend<input id="recipient"></label><button id="invite">Mời Friend</button>
+<label>Mã lời mời (gửi riêng cho Friend)<textarea id="inv"></textarea></label>
+<button id="join">Friend gửi khóa công khai</button><button id="deliver">Owner ký và gửi quyền mở</button>
+<button id="collect">Friend nhận chìa</button><button id="trackFriend">Đọc bằng chứng lần dùng đầu</button><button id="lossFriend">Báo mất chìa Friend</button>
+<button id="lossOwner">Báo mất điện thoại Owner</button><button id="syncLoss">Chuyển lệnh thu hồi sang xe</button>
+</details></main><script src="app.js"></script></html>

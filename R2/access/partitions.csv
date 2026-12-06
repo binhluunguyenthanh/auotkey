@@ -1,0 +1,9 @@
+# R1 NVS/data offsets are preserved. R2 gets its own app slot and NVS.
+nvs,data,nvs,0x9000,0x6000,
+phy_init,data,phy,0xf000,0x1000,
+r1_image,data,0x40,0x10000,0x100000,
+akl_keys,data,nvs,0x110000,0x6000,
+akl_sys,data,nvs,0x116000,0x6000,
+akl_r2,data,nvs,0x120000,0x10000,
+r2,app,factory,0x130000,0x400000,
+akl_oem,data,nvs,0x530000,0x6000,

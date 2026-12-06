@@ -1,0 +1,10 @@
+node_modules/
+dist/
+managed_components/
+build/
+.gradle/
+local.properties
+sdkconfig.old
+access/sdkconfig
+access/main/engine.js
+android/app/src/main/assets/public/

@@ -1,0 +1,58 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Access: Monitor (COM3)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                ". 'C:\\Espressif\\tools\\Microsoft.v5.5.1.PowerShell_profile.ps1'; Set-Location '${workspaceFolder}\\R2\\access'; idf.py -p COM3 monitor"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Access: Flash Factory (0x530000) + Monitor",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                ". 'C:\\Espressif\\tools\\Microsoft.v5.5.1.PowerShell_profile.ps1'; Set-Location '${workspaceFolder}\\R2\\access'; esptool.py --chip esp32s3 -p COM3 write_flash 0x530000 ..\\host\\build\\oem\\factory.bin; if ($LASTEXITCODE -eq 0) { idf.py -p COM3 monitor }"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Access: Build + Flash App (0x130000, giu NVS) + Monitor",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "& '${workspaceFolder}\\R2\\access\\build.ps1'; if ($LASTEXITCODE -eq 0) { . 'C:\\Espressif\\tools\\Microsoft.v5.5.1.PowerShell_profile.ps1'; Set-Location '${workspaceFolder}\\R2\\access'; esptool.py --chip esp32s3 -p COM3 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x130000 build\\autokey_r2.bin; if ($LASTEXITCODE -eq 0) { idf.py -p COM3 monitor } }"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "OEM: Chay Server (127.0.0.1:8787)",
+            "type": "shell",
+            "command": "node",
+            "args": [
+                "oem/server.mjs",
+                "serve"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/R2"
+            },
+            "isBackground": true,
+            "problemMatcher": []
+        }
+    ]
+}

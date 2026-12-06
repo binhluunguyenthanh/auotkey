@@ -1,0 +1,19 @@
+menu "AutoKey R2 board"
+    config AUTOKEY_LCD_CLOCK_HZ
+        int
+        default 10000000
+    config AUTOKEY_LCD_X_GAP
+        int
+        default 0
+    config AUTOKEY_LCD_Y_GAP
+        int
+        default 0
+    config AKL2_CAN_TX
+        int "TWAI TX GPIO (-1 until wired)"
+        range -1 48
+        default 17
+    config AKL2_CAN_RX
+        int "TWAI RX GPIO (-1 until wired)"
+        range -1 48
+        default 18
+endmenu

@@ -1,0 +1,33 @@
+# Dependencies & generated bundles
+node_modules/
+R2/dist/
+R2/access/main/engine.js
+R2/android/app/src/main/assets/public/
+
+# Build outputs & caches
+**/build/
+R2/access/managed_components/
+R2/access/sdkconfig
+R2/access/sdkconfig.old
+R2/android/.gradle/
+R2/android/.kotlin/
+R2/android/local.properties
+R2/android/.idea/
+*.iml
+
+# Local OEM secrets & runtime databases (NEVER commit!)
+R2/host/build/oem/
+*.sqlite
+*.sqlite-*
+factory.bin
+factory.csv
+ticket.json
+
+# Python / OS / Editor temporary files
+docs/learning/src/**/*.pdf
+docs/learning/src/_html/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db

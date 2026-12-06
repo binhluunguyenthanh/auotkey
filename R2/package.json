@@ -1,0 +1,28 @@
+{
+  "name": "autokey-lite-r2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test host/test.mjs",
+    "build": "node build.mjs",
+    "android": "npm run build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/bluetooth-le": "8.3.0",
+    "@capacitor/android": "8.5.2",
+    "@capacitor/core": "8.5.2",
+    "@cipherman/pake-js": "0.1.1",
+    "@noble/ciphers": "1.3.0",
+    "@noble/curves": "1.9.7",
+    "@noble/hashes": "1.8.0",
+    "@scure/base": "1.2.6",
+    "@stablelib/aes": "2.0.1",
+    "@stablelib/cmac": "2.0.1",
+    "@zxing/browser": "0.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.2",
+    "esbuild": "0.25.12"
+  }
+}
