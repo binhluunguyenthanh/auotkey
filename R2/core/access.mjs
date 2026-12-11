@@ -4,7 +4,6 @@ import {OP,ACT,RC,OWNER,ascii,b64,bytes,box,check,context,fixed,grantFields,id,n
   packet,pake,parseHello,privateKey,proverId,publicKey,random,readPacket,registration,
   same,sha256,sign,signedData,u32,transaction,validKey,verifierId,verify,wipe} from './wire.mjs';
 
-// One serialized event loop owns pairing, authorization and persistent writes.
 export class Access {
   constructor(port) {
     this.port=port;
@@ -86,7 +85,6 @@ export class Access {
     const rf=this.links.get(link)?.rf;if(rf)wipe(rf.eph,rf.secret);
     this.links.delete(link);
     if (this.pair?.link===link) this.cancelPair();
-    // A submitted CAN transaction stays occupied until completion or its deadline.
     if (this.bus?.link===link) this.bus.abandoned=true;
   }
   current(link,channel) { return !this.port.active || this.port.active(link,channel); }

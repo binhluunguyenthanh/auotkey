@@ -20,7 +20,6 @@ export class Manufacturer {
   read(k){const row=this.get.get(k);return row?JSON.parse(row.v):null;}
   save(k,v){this.put.run(k,JSON.stringify(v));return v;}
   atomic(fn){this.db.exec('BEGIN IMMEDIATE');try{const r=fn();this.db.exec('COMMIT');return r;}catch(e){this.db.exec('ROLLBACK');throw e;}}
-  // Factory operator works locally. The public HTTP handler cannot create accounts or reassign cars.
   account(name){
     return this.atomic(()=>{ident(name);check(!this.read('account:'+name),'ACCOUNT_EXISTS');const bearer=token();
       this.save('account:'+name,true);this.save('login:'+hash(bearer),name);return bearer;});
@@ -124,7 +123,6 @@ if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta
   else if(action==='account')console.log(oem.account(args[0]));
   else if(action==='provision' || action==='rotate'){
     const f=oem.provision(...args.slice(0,3),action==='rotate');
-    // NVS string reads require a string entry. The generator takes the UTF-8 content from a file.
     writeFileSync(join(dir,'ticket.json'),JSON.stringify(f));
     writeFileSync(join(dir,'factory.csv'),'key,type,encoding,value\nfactory,namespace,,\nticket,file,string,"'+join(dir,'ticket.json').replaceAll('"','""')+'"\n');
     console.log(join(dir,'factory.csv'));

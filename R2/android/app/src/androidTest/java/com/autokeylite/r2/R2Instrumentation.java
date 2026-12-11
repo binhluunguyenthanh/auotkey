@@ -9,7 +9,6 @@ import android.content.pm.ServiceInfo;
 import android.os.Bundle;
 import java.util.Arrays;
 
-/** On-device signature round trip plus manifest resolution. Does not exercise NFC radio. */
 public final class R2Instrumentation extends Instrumentation {
     @Override public void onCreate(Bundle arguments){super.onCreate(arguments);start();}
     @Override public void onStart(){

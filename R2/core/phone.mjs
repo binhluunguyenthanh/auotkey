@@ -28,7 +28,6 @@ export async function pairOwner(send,identity,code,saveCandidate,derive,channel=
       const k=ceremonyKeys(ctx,w0,start.shareP,shareV,finish);keys={confirmV:k.M1,confirmP:k.M2,K_shared:k.shared};
     }else keys=pake.deriveKeys({context:ctx,idProver:proverId,idVerifier:verifierId,w0,shareP:start.shareP,shareV,...finish});
     check(same(keys.confirmV,proof),'WRONG_CODE');await rpc(send,OP.CONFIRM,keys.confirmP);
-    // Persist the pinned car before the only write that can commit on Access.
     await saveCandidate(car);
     const receipt=await rpc(send,OP.BIND,box(keys.K_shared,ctx,'bind',identity.pub));
     check(same(box(keys.K_shared,ctx,'receipt',receipt,true),sha256(identity.pub)),'BAD_RECEIPT');
@@ -63,6 +62,6 @@ export async function command(send,identity,car,action,{grant,arg,channel='BLE',
       if (data[0]!==RC.PENDING) return {code:data[0],state:data[1],request};
       await wait(80); response=await rpc(send,OP.POLL,nonce);
     }
-  } catch { /* An operation may already have reached Body. */ }
+  } catch {}
   return {code:RC.UNKNOWN,state:null,request};
 }

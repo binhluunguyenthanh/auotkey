@@ -5,7 +5,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/* Kích thước và deadline lấy từ R1 mục 4–5, không phải kích thước tùy chọn. */
 #define AK_FRAME_MAX 180u
 #define AK_HEADER_LEN 6u
 #define AK_ARGS_MAX 132u
@@ -50,7 +49,6 @@ typedef enum {
 
 typedef struct { uint16_t len; uint8_t bytes[AK_FRAME_MAX]; } ak_frame_t;
 
-/* Các con trỏ chỉ hợp lệ trong lần gọi decode hiện tại, không đưa qua queue. */
 typedef struct {
     uint8_t type;
     uint16_t request_id;
@@ -75,7 +73,7 @@ typedef struct {
     bool secure_connections;
     bool result_subscribed;
     bool status_subscribed;
-    uint8_t peer_identity[7]; /* type + địa chỉ identity 6 byte do stack cấp. */
+    uint8_t peer_identity[7];
 } ak_link_t;
 
 typedef struct {

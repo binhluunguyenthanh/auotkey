@@ -1,7 +1,5 @@
 #include "akl_board.h"
 #include <string.h>
-// Reader driver calls these on the Access task, once per presence/removal.
-// Transceive returns response bytes including the ISO 7816-4 status word.
 static akl_apdu_io card;
 static bool held,pending;
 static uint32_t lease=0x80000000u;
@@ -21,7 +19,6 @@ void reader_removed(void) {
     if(held)board_disconnect(lease);
     held=false;pending=false;commissioning=false;confirming=false;card=NULL;
 }
-/* A3 is an internal call into the shared Access policy engine. APDU INS values are private. */
 static int engine(uint8_t step,const uint8_t *p,size_t n,uint8_t *r) {
     uint8_t in[255]={0xa3,step};if(n>253)return -1;
     if(n)memcpy(in+2,p,n);

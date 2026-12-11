@@ -1,6 +1,5 @@
 import {ACT,OP,OWNER,b64,box,bytes,check,ecMul,fixed,hello,id,packet,privateKey,publicKey,random,readPacket,same,sha256,sign,signedData,validKey,wipe} from './wire.mjs';
 
-// Reader control commands are internal to the Access worker. Only RF APDUs leave the board.
 export function readerCommand(ecu,lease,s,frame){
   const step=frame[1],body=frame.slice(2);
   const reply=(...p)=>bytes(Uint8Array.of(0xa3,step),...p);

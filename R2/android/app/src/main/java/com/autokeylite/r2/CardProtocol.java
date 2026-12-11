@@ -10,7 +10,6 @@ import javax.crypto.spec.*;
 import java.security.interfaces.ECPublicKey;
 import java.util.Base64;
 
-/** ISO-DEP application. One proof per RF activation, only for the pinned car and UNLOCK. */
 public final class CardProtocol {
     public interface Identity {
         byte[] car() throws Exception;

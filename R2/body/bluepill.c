@@ -2,10 +2,8 @@
 #include "logic.h"
 #include <string.h>
 static volatile uint32_t ticks;
-void _init(void){} /* CMSIS startup calls newlib before main. */
+void _init(void){}
 void SysTick_Handler(void){ticks++;}
-// Last flash page is outside the linker's application area. One new halfword
-// per cold boot, no automatic erase or counter reuse when the page is full.
 static uint32_t next_boot(void){
     volatile uint16_t *page=(volatile uint16_t*)0x0800fc00u;
     unsigned i=0;while(i<512 && page[i]!=0xffff)i++;
@@ -32,7 +30,6 @@ static bool transmit(unsigned id,const uint8_t p[8]){
     CAN1->sTxMailBox[i].TIR=(id<<21)|CAN_TI0R_TXRQ;return true;
 }
 int main(void){
-    // Blue Pill profile: external 8 MHz crystal, PB8 RX / PB9 TX (CAN remap).
     RCC->CR|=RCC_CR_HSEON;while(!(RCC->CR&RCC_CR_HSERDY)){}
     RCC->CFGR=(RCC->CFGR&~RCC_CFGR_SW)|RCC_CFGR_SW_HSE;
     while((RCC->CFGR&RCC_CFGR_SWS)!=RCC_CFGR_SWS_HSE){}
@@ -45,7 +42,7 @@ int main(void){
     AFIO->MAPR=(AFIO->MAPR&~(3u<<13))|(2u<<13);
     uint32_t boot=next_boot();if(!boot)for(;;)__WFI();
     CAN1->MCR=CAN_MCR_INRQ|CAN_MCR_ABOM|CAN_MCR_NART;while(!(CAN1->MSR&CAN_MSR_INAK)){}
-    CAN1->BTR=(12u<<16)|(1u<<20); // 1 + 13 + 2 time quanta, prescaler 1
+    CAN1->BTR=(12u<<16)|(1u<<20);
     CAN1->FMR|=CAN_FMR_FINIT;CAN1->FS1R|=1;CAN1->sFilterRegister[0].FR1=0;CAN1->sFilterRegister[0].FR2=0;
     CAN1->FA1R|=1;CAN1->FMR&=~CAN_FMR_FINIT;CAN1->MCR&=~CAN_MCR_INRQ;
     while(CAN1->MSR&CAN_MSR_INAK){}

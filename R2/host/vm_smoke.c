@@ -1,5 +1,3 @@
-/* Build with the QuickJS-NG sources fetched by the ESP-IDF build. No firmware
- * or BLE stack is loaded here. The deterministic port is a host fixture. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -21,7 +19,6 @@ int main(int argc,char **argv){
     if(!src || fread(src,1,size,f)!=(size_t)size)return 2;
     src[size]=0;fclose(f);
     JSRuntime *rt=JS_NewRuntime();JSContext *c=JS_NewContext(rt);
-    // ESP worker gives QuickJS 48 KiB of stack.
     JS_SetMaxStackSize(rt,48*1024);
     const char *pre="let db=null;globalThis.AKL={factory:()=>null,active:()=>true,legacy:()=>false,load:()=>db,save:s=>{db=s},now:()=>100,random:n=>Uint8Array.from({length:n},(_,i)=>i+1).buffer,derive:()=>new Uint8Array(80).fill(1).buffer};";
     const char *test="if(aklEvent('identity','0','','').length!==87)throw Error('identity');"

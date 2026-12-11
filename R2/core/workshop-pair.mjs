@@ -34,8 +34,6 @@ export function cmac128(key,input){
 }
 export const ceremonyContext=(car,salt,channel)=>bytes(ascii('AKL/workshop/1/'),context(car,salt,channel),parameters);
 export function ceremonyKeys(ctx,w0,X,Y,points){
-  // Workshop P.76 gives the confirmation inputs and scalar rule. The lab transcript
-  // and key schedule here are explicitly versioned until a normative vector is available.
   const k=pake.deriveKeys({context:ctx,idProver:proverId,idVerifier:verifierId,w0,shareP:X,shareV:Y,...points});
   try{return {M1:cmac128(k.K_confirmV.subarray(0,16),X),M2:cmac128(k.K_confirmP.subarray(0,16),Y),shared:k.K_shared};}
   finally{wipe(k.K_confirmP,k.K_confirmV,k.K_main,k.confirmP,k.confirmV);}

@@ -5,7 +5,6 @@ import android.os.Handler;
 import android.os.Looper;
 import com.getcapacitor.*;
 
-// The foreground app arms one exchange. Each RF removal ends the current lease.
 final class PairMailbox {
     private static final Handler timer=new Handler(Looper.getMainLooper());
     private static PluginCall pending,confirmation;

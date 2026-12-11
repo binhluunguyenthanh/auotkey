@@ -36,7 +36,6 @@ globalThis.aklEvent=function(kind,link,value,extra) {
     const [code,state,at]=extra.split(',').map(Number);
     access.bodyResult(value,code,state,at); return '';
   }
-  // A fixed peer lease is issued by the native BLE or reader transport.
   check(kind==='BLE'||kind==='NFC');
   const raw=Uint8Array.from(value.match(/../g)??[],p=>parseInt(p,16));
   return Array.from(access.exchange(link,kind,raw),b=>b.toString(16).padStart(2,'0')).join('');

@@ -33,7 +33,6 @@ void protocol_write_u64(uint8_t *b, uint64_t v)
     for (unsigned i = 0; i < 8; ++i) b[i] = (uint8_t)(v >> (8 * i));
 }
 
-/* Volatile giữ việc xóa dữ liệu ngay cả khi compiler tối ưu buffer hết dùng. */
 void protocol_zeroize(void *memory, size_t len)
 {
     volatile uint8_t *bytes = (volatile uint8_t *)memory;
@@ -53,7 +52,6 @@ static bool command_args_valid(uint8_t opcode, const uint8_t *args, uint8_t len)
     case AK_LIST_KEYS:
         return len == 0;
     case AK_CREATE_KEY:
-        /* id + mask + not_before + expires_at + K = 1+1+8+8+32. */
         return len == 50 && args[0] >= 2 && args[0] <= 4 && (args[1] & 0xe0) == 0;
     case AK_REVOKE_KEY:
         return len == 1 && args[0] >= 2 && args[0] <= 4;
@@ -95,7 +93,6 @@ ak_result_t protocol_decode(const uint8_t *bytes, size_t len, ak_message_t *out)
         if (declared != 40) return AK_BAD_FRAME;
         break;
     case AK_COMMAND:
-        /* 4 SID + 4 seq + opcode + args_len + tag32 = 42 byte cố định. */
         if (declared < 42 || p[9] > AK_ARGS_MAX || declared != 42u + p[9])
             return AK_BAD_FRAME;
         out->sid = protocol_read_u32(p);
@@ -191,7 +188,6 @@ void protocol_encode_status(const ak_vehicle_snapshot_t *vehicle, uint64_t now_m
     uint64_t age = now_ms - vehicle->received_at_ms;
     out[0] = vehicle->state;
     out[1] = age >= AK_HEARTBEAT_LOST_MS ? 2 : vehicle->fault;
-    /* 0xffffffff dành riêng UNKNOWN; tuổi trạng thái đã biết bão hòa thấp hơn. */
     protocol_write_u32(out + 2, age >= UINT32_MAX ? UINT32_MAX - 1u : (uint32_t)age);
 }
 

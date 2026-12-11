@@ -67,7 +67,6 @@ static void poll_driver(void) {
     if(!pending[0] && now-last_tx>=200) {
         ak_can_frame_t f;last_tx=now;
         if(protocol_can_access_heartbeat(streak>=3,++alive,boot,&f) && transmit(&f)) {
-            // No queued frames. Wait for this heartbeat's physical TX completion.
             uint32_t ack=0;ready_sent=twai_read_alerts(&ack,pdMS_TO_TICKS(10))==ESP_OK &&
                 (ack&TWAI_ALERT_TX_SUCCESS) && streak>=3;
         }

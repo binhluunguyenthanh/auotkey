@@ -14,13 +14,12 @@
 #include "services/gap/ble_svc_gap.h"
 #include "services/gatt/ble_svc_gatt.h"
 
-// 9f7b00NN-6b4e-4c8f-a4e8-9a1b2c3d4e5f, distinct from R1.
 #define UUID(n) BLE_UUID128_INIT(0x5f,0x4e,0x3d,0x2c,0x1b,0x9a,0xe8,0xa4,0x8f,0x4c,0x4e,0x6b,n,0,0x7b,0x9f)
 static const ble_uuid128_t service=UUID(0),info=UUID(1);
 enum { WORKSHOP_PSM=0x81, FRAME_MAX=182 };
 static atomic_uint conn=BLE_HS_CONN_HANDLE_NONE,epoch=0;
 static atomic_bool opened=false,tx_pending=false;
-static struct ble_l2cap_chan *channel; /* NimBLE host thread only */
+static struct ble_l2cap_chan *channel;
 static struct ble_npl_event send_event;
 static struct {uint32_t lease;uint8_t frame[FRAME_MAX];uint16_t len;} tx;
 static uint8_t address;
@@ -117,8 +116,6 @@ static int on_gap(struct ble_gap_event *e,void *arg) {
     case BLE_GAP_EVENT_CONNECT:
         if(e->connect.status){advertise();break;}
         atomic_fetch_add(&epoch,1);atomic_store(&conn,e->connect.conn_handle);atomic_store(&opened,false);
-        // Android starts first-time bonding once service discovery completes.
-        // A known phone may reconnect without issuing a new createBond().
         if(known_peer(e->connect.conn_handle))ble_gap_security_initiate(e->connect.conn_handle);
         break;
     case BLE_GAP_EVENT_DISCONNECT:

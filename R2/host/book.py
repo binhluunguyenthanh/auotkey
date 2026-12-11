@@ -56,7 +56,6 @@ def para(x,y,t,w,s,sty='reg',col=ink,lh=None):
 def link(x,y,w,h,kind,target):
     if lay:links.append((page.number,fitz.Rect(x,y,x+w,y+h),kind,target))
 def graph(y,actors,rows,s):
-    # messages use whole lines above arrows
     side=13;gap=5;cell=(CW-2*side)/len(actors);xx=[X+side+cell*(i+.5) for i in range(len(actors))]
     rowh=29;h=38+len(rows)*rowh
     rect(X,y,CW,h,light)
@@ -137,7 +136,6 @@ def block(y,b,s):
         return y+h+5
     raise RuntimeError(typ)
 def hardware(y):
-    # Own simplified silhouettes. Connecting lines have labelled interfaces.
     x0=[112,297,477]
     rect(X,y,CW,132,light)
     rect(98,y+39,29,47,white,green);rect(101,y+43,23,32,light,green);circ(112,y+80,1.7,green)
@@ -205,8 +203,6 @@ def finish(data,output):
     D.set_toc(toc)
     D.set_metadata(dict(title='AutoKey Lite R2 · Từ BLE đến chìa khóa số',author='AutoKey Lite · Tài liệu học tập của dự án',subject='Bài đọc, sơ đồ và lộ trình triển khai mô hình hai ECU',keywords='BLE, CAN, SPAKE2+, NFC HCE, Android, FORVIA HELLA, STM32'))
     D.subset_fonts()
-    # The system fonts have aliases for common glyphs such as hyphens and spaces.
-    # Map each drawn CID to the character typed so paths and code copy verbatim.
     for xref,_,_,_,resource,_,*other in {entry for p in D for entry in p.get_fonts()}:
         sty=resource.removeprefix('aut');mapping=sorted(chars[sty].items())
         lines=['/CIDInit /ProcSet findresource begin','12 dict begin','begincmap',
@@ -220,7 +216,6 @@ def finish(data,output):
         D.update_stream(int(ref.split()[0]),chr(10).join(lines).encode('ascii'))
     D.save(output,garbage=4,deflate=True)
 
-# Source of the booklet and the workshop slide references.
 def read_pages():
     raw=(ROOT/'docs/guides/KIEM_CHUNG_R2.md').read_text('utf8')
     chapters=[]

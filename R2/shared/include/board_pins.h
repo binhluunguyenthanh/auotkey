@@ -4,7 +4,6 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* Mapping do người dùng chốt; không đổi theo lựa chọn geometry của LCD. */
 #define AK_LCD_CS_GPIO 10
 #define AK_LCD_DC_GPIO 9
 #define AK_LCD_RST_GPIO 8
@@ -18,7 +17,6 @@
     (UINT64_C(1) << AK_LCD_MOSI_GPIO) | (UINT64_C(1) << AK_LCD_SCLK_GPIO) | \
     (UINT64_C(1) << AK_BUTTON_GPIO))
 
-/* -1 nghĩa CAN chưa chốt; đây chỉ là kiểm tra reservation, không cấu hình CAN. */
 static inline bool board_pins_conflict(int can_tx, int can_rx, uint64_t reserved)
 {
     if (can_tx < -1 || can_tx > 48 || can_rx < -1 || can_rx > 48) return true;

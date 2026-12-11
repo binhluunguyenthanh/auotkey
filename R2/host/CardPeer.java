@@ -6,7 +6,6 @@ import java.security.interfaces.ECPublicKey;
 import java.security.spec.*;
 import java.util.*;
 
-/** Host fixture for the exact Android HCE message handler. Only public wire messages leave this process. */
 public final class CardPeer implements CardProtocol.Identity {
     private final KeyPair pair;
     private byte[] car,grant;

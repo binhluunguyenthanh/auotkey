@@ -1,8 +1,4 @@
-// QR encoder vendored locally from the MIT-licensed qrcode-terminal QRCode core.
-// Encoding happens entirely on-device; the credential JSON (including K) is never sent to a QR service.
-// @ts-ignore The vendored JavaScript module intentionally has no declaration file.
 import QRCode from './qr-vendor/index.mjs';
-// @ts-ignore The vendored JavaScript module intentionally has no declaration file.
 import QRErrorCorrectLevel from './qr-vendor/QRErrorCorrectLevel.mjs';
 
 export function createQrSvgDataUrl(text: string): string {

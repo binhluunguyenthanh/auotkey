@@ -8,7 +8,7 @@ import { Access } from '../core/access.mjs';
 import { pairOwner,command,issueGrant,rpc } from '../core/phone.mjs';
 import * as w from '../core/wire.mjs';
 const {OP,ACT,RC,OWNER,pake,ascii,b64,bytes,hello,publicKey,signedData}=w;
-const code='04871963'; // Public fixture only.
+const code='04871963';
 const kdf=(i,s)=>new Uint8Array(pbkdf2Sync(i,s,100000,80,'sha256'));
 const identity=()=>{const key=w.privateKey();return {pub:publicKey(key),sign:async data=>w.sign(key,data)};};
 const fixture=()=>{

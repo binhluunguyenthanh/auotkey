@@ -16,7 +16,6 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 
-/* Kconfig chỉ sinh macro cho bool=y. */
 #ifndef CONFIG_AUTOKEY_LCD_SWAP_XY
 #define CONFIG_AUTOKEY_LCD_SWAP_XY 0
 #endif
@@ -38,7 +37,6 @@
 #define LCD_HEIGHT 160u
 #endif
 
-/* Một strip 8 hàng RGB565: 128*8*2 = 2048 byte ở chế độ portrait. */
 #define LCD_TILE_ROWS 8u
 #define LCD_PIXEL_BYTES 2u
 #define LCD_TILE_BYTES (LCD_WIDTH * LCD_TILE_ROWS * LCD_PIXEL_BYTES)
@@ -59,10 +57,9 @@
 
 typedef struct {
     char character;
-    uint8_t rows[GLYPH_HEIGHT]; /* Bit 4 là pixel bên trái, bit 0 bên phải. */
+    uint8_t rows[GLYPH_HEIGHT];
 } glyph_t;
 
-/* Font bitmap nhỏ tự mô tả, không cần LVGL hoặc framebuffer toàn màn hình. */
 static const glyph_t glyphs[] = {
     {'A', {14,17,17,31,17,17,17}}, {'B', {30,17,17,30,17,17,30}},
     {'C', {14,17,16,16,16,17,14}}, {'D', {30,17,17,17,17,17,30}},
@@ -114,7 +111,6 @@ static void fail_display(esp_err_t error)
 {
     failed = true;
     initialized = false;
-    /* Không gọi API chờ SPI khi DMA có thể vẫn đang giữ tile. Giữ LCD trong reset. */
     (void)gpio_set_level(AK_LCD_RST_GPIO, 0);
     ESP_LOGE(TAG, "LCD unavailable, reset asserted, error=%s", esp_err_to_name(error));
 }
@@ -128,7 +124,6 @@ static bool glyph_pixel(char c, unsigned x, unsigned y)
         if (glyphs[i].character == c) { glyph = &glyphs[i]; break; }
     }
     if (!glyph) {
-        /* Ký tự ngoài ASCII hiện ?; không đọc vượt bảng font. */
         for (unsigned i = 0; i < sizeof(glyphs) / sizeof(glyphs[0]); ++i)
             if (glyphs[i].character == '?') { glyph = &glyphs[i]; break; }
     }
@@ -189,18 +184,15 @@ static bool render_frame(const lcd_view_t *view)
             for (unsigned x = 0; x < LCD_WIDTH; ++x) {
                 uint16_t color = pixel_color(view, x, y + row);
                 unsigned offset = (row * LCD_WIDTH + x) * LCD_PIXEL_BYTES;
-                /* ST7735 nhận byte cao RGB565 trước, không phụ thuộc endian CPU. */
                 tile[offset] = (uint8_t)(color >> 8);
                 tile[offset + 1] = (uint8_t)color;
             }
         }
-        /* Chỉ có một color transfer: ISR cũ không được xác nhận strip mới. */
         (void)xSemaphoreTake(transfer_done, 0);
         esp_err_t error = esp_lcd_panel_draw_bitmap(panel, 0, (int)y,
                             LCD_WIDTH, (int)(y + LCD_TILE_ROWS), tile);
         if (error != ESP_OK) { fail_display(error); return false; }
         if (xSemaphoreTake(transfer_done, pdMS_TO_TICKS(LCD_TRANSFER_TIMEOUT_MS)) != pdTRUE) {
-            /* Driver vendor chưa truyền return của tx_color; timeout vẫn bắt lỗi này. */
             fail_display(ESP_ERR_TIMEOUT);
             return false;
         }
@@ -227,7 +219,7 @@ bool lcd_display_blank(void)
 
 bool lcd_display_init(void)
 {
-    if (failed) return false; /* Lỗi DMA cần reboot, không tự dùng lại buffer chưa chắc đã rảnh. */
+    if (failed) return false;
     if (initialized) return true;
     esp_err_t error = ESP_OK;
     transfer_done = xSemaphoreCreateBinary();
@@ -292,7 +284,6 @@ bool lcd_display_init(void)
     return true;
 
 init_error:
-    /* Chưa enqueue color DMA trong nhánh này, có thể giải phóng an toàn. */
     if (panel) { (void)esp_lcd_panel_del(panel); panel = NULL; }
     if (panel_io) { (void)esp_lcd_panel_io_del(panel_io); panel_io = NULL; }
     if (bus_owned) { (void)spi_bus_free(AK_LCD_SPI_HOST); bus_owned = false; }

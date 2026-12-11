@@ -2,7 +2,6 @@
 #include "protocol.h"
 #include <stdio.h>
 
-/* Feed the same CAN bytes emitted by Access to the Blue Pill's state machine. */
 int main(void){
     body_t body={0};
     unsigned gen,tx,action,role;

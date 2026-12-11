@@ -3,7 +3,6 @@
 
 #include "access_types.h"
 
-/* R1 mục 4: decode từng byte, không ép kiểu buffer sang struct. */
 uint16_t protocol_read_u16(const uint8_t *bytes);
 uint32_t protocol_read_u32(const uint8_t *bytes);
 uint64_t protocol_read_u64(const uint8_t *bytes);
@@ -19,7 +18,6 @@ void protocol_encode_status(const ak_vehicle_snapshot_t *vehicle, uint64_t now_m
                             uint8_t out[AK_STATUS_LEN]);
 void protocol_zeroize(void *memory, size_t len);
 
-/* CAN service Task 3 sở hữu driver; codec này chỉ mô tả wire contract R1. */
 #define AK_CAN_COMMAND_ID 0x100u
 #define AK_CAN_RESPONSE_ID 0x101u
 #define AK_CAN_BODY_HEARTBEAT_ID 0x180u
